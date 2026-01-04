@@ -1,0 +1,488 @@
+{
+  "sprites": [
+    {
+      "id": "sound_box",
+      "name": "Sound Box",
+      "description": "Caixa de som com alto-falantes e LEDs coloridos",
+      "path": "sprites/sound_box.svg",
+      "type": "svg",
+      "dimensions": {
+        "width": 40,
+        "height": 60,
+        "aspectRatio": "2:3"
+      },
+      "colors": {
+        "primary": "#00d4d4",
+        "leds": ["#ff0099", "#0099ff", "#00ff66", "#ccff33"],
+        "body": "#3a3f47"
+      },
+      "defaultEffects": ["soundWave"],
+      "availableEffects": [
+        "soundWave",
+        "glow",
+        "rotation",
+        "hover",
+        "blink",
+        "shake",
+        "particles"
+      ],
+      "tags": ["audio", "equipment", "speaker"]
+    },
+    {
+      "id": "dj_controller",
+      "name": "DJ Controller",
+      "description": "Controladora de DJ com knobs e faders",
+      "path": "sprites/dj_controller.svg",
+      "type": "svg",
+      "dimensions": {
+        "width": 80,
+        "height": 60,
+        "aspectRatio": "4:3"
+      },
+      "colors": {
+        "primary": "#2d4a3e",
+        "accent": "#00d4d4",
+        "buttons": "#ff0099"
+      },
+      "defaultEffects": ["hover"],
+      "availableEffects": [
+        "soundWave",
+        "glow",
+        "rotation",
+        "hover",
+        "blink",
+        "shake"
+      ],
+      "tags": ["dj", "equipment", "controller"]
+    },
+    {
+      "id": "microphone",
+      "name": "Microphone",
+      "description": "Microfone profissional com LEDs indicadores",
+      "path": "sprites/microphone.svg",
+      "type": "svg",
+      "dimensions": {
+        "width": 40,
+        "height": 80,
+        "aspectRatio": "1:2"
+      },
+      "colors": {
+        "primary": "#00d4d4",
+        "accent": "#ff0099",
+        "leds": ["#00ff66", "#0099ff", "#ff0099"],
+        "body": "#3a3f47"
+      },
+      "defaultEffects": ["glow"],
+      "availableEffects": ["soundWave", "glow", "hover", "blink", "shake"],
+      "tags": ["audio", "equipment", "microphone", "vocal"]
+    },
+    {
+      "id": "vinyl_record",
+      "name": "Vinyl Record",
+      "description": "Disco de vinil com label neon",
+      "path": "sprites/vinyl_record.svg",
+      "type": "svg",
+      "dimensions": {
+        "width": 70,
+        "height": 70,
+        "aspectRatio": "1:1"
+      },
+      "colors": {
+        "primary": "#ff0099",
+        "accent": "#00d4d4",
+        "body": "#1a1a1a"
+      },
+      "defaultEffects": ["rotation"],
+      "availableEffects": ["glow", "rotation", "hover", "blink"],
+      "tags": ["dj", "music", "vinyl", "record"]
+    },
+    {
+      "id": "headphones",
+      "name": "Headphones",
+      "description": "Fones de ouvido profissionais para DJ",
+      "path": "sprites/headphones.svg",
+      "type": "svg",
+      "dimensions": {
+        "width": 60,
+        "height": 55,
+        "aspectRatio": "12:11"
+      },
+      "colors": {
+        "primary": "#00d4d4",
+        "accent": "#ff0099",
+        "leds": ["#00ff66"],
+        "body": "#3a3f47"
+      },
+      "defaultEffects": ["hover"],
+      "availableEffects": ["soundWave", "glow", "hover", "blink", "shake"],
+      "tags": ["audio", "equipment", "headphones", "dj"]
+    },
+    {
+      "id": "mixer",
+      "name": "Mixer",
+      "description": "Mesa de mixagem com faders e VU meters",
+      "path": "sprites/mixer.svg",
+      "type": "svg",
+      "dimensions": {
+        "width": 90,
+        "height": 60,
+        "aspectRatio": "3:2"
+      },
+      "colors": {
+        "primary": "#00d4d4",
+        "faders": ["#ff0099", "#0099ff", "#00ff66", "#ccff33"],
+        "body": "#3a3f47"
+      },
+      "defaultEffects": ["glow"],
+      "availableEffects": ["soundWave", "glow", "hover", "blink", "shake"],
+      "tags": ["dj", "equipment", "mixer", "audio"]
+    },
+    {
+      "id": "stage_light",
+      "name": "Stage Light",
+      "description": "Luz de palco com feixe colorido",
+      "path": "sprites/stage_light.svg",
+      "type": "svg",
+      "dimensions": {
+        "width": 50,
+        "height": 70,
+        "aspectRatio": "5:7"
+      },
+      "colors": {
+        "primary": "#ff0099",
+        "accent": "#00d4d4",
+        "leds": ["#00ff66", "#0099ff"],
+        "body": "#3a3f47"
+      },
+      "defaultEffects": ["glow", "blink"],
+      "availableEffects": ["glow", "rotation", "blink", "shake", "particles"],
+      "tags": ["lighting", "stage", "spotlight"]
+    },
+    {
+      "id": "amplifier",
+      "name": "Amplifier",
+      "description": "Amplificador de som com controles e LEDs",
+      "path": "sprites/amplifier.svg",
+      "type": "svg",
+      "dimensions": {
+        "width": 70,
+        "height": 50,
+        "aspectRatio": "7:5"
+      },
+      "colors": {
+        "primary": "#00d4d4",
+        "knobs": ["#ff0099", "#0099ff", "#00ff66"],
+        "leds": ["#00ff66", "#ccff33"],
+        "body": "#3a3f47"
+      },
+      "defaultEffects": ["soundWave"],
+      "availableEffects": ["soundWave", "glow", "hover", "blink", "shake"],
+      "tags": ["audio", "equipment", "amplifier", "speaker"]
+    },
+    {
+      "id": "synthesizer",
+      "name": "Synthesizer",
+      "description": "Sintetizador/teclado com display e knobs",
+      "path": "sprites/synthesizer.svg",
+      "type": "svg",
+      "dimensions": {
+        "width": 100,
+        "height": 45,
+        "aspectRatio": "20:9"
+      },
+      "colors": {
+        "primary": "#00d4d4",
+        "knobs": ["#ff0099", "#0099ff", "#00ff66", "#ccff33"],
+        "keys": "#f0f0f0",
+        "body": "#3a3f47"
+      },
+      "defaultEffects": ["hover"],
+      "availableEffects": ["soundWave", "glow", "hover", "blink"],
+      "tags": ["instrument", "keyboard", "synthesizer", "music"]
+    },
+    {
+      "id": "disco_ball",
+      "name": "Disco Ball",
+      "description": "Bola de discoteca com reflexos coloridos",
+      "path": "sprites/disco_ball.svg",
+      "type": "svg",
+      "dimensions": {
+        "width": 60,
+        "height": 70,
+        "aspectRatio": "6:7"
+      },
+      "colors": {
+        "primary": "#c0c0c0",
+        "sparkles": ["#ff0099", "#0099ff", "#00ff66", "#ccff33"],
+        "body": "#6a6a6a"
+      },
+      "defaultEffects": ["rotation", "glow"],
+      "availableEffects": ["glow", "rotation", "blink", "particles"],
+      "tags": ["lighting", "disco", "party", "decoration"]
+    },
+    {
+      "id": "equalizer",
+      "name": "Equalizer",
+      "description": "Display de equalizador com barras animadas",
+      "path": "sprites/equalizer.svg",
+      "type": "svg",
+      "dimensions": {
+        "width": 70,
+        "height": 50,
+        "aspectRatio": "7:5"
+      },
+      "colors": {
+        "primary": "#00d4d4",
+        "bars": ["#00ff66", "#ccff33", "#ff0099"],
+        "body": "#3a3f47"
+      },
+      "defaultEffects": ["soundWave"],
+      "availableEffects": ["soundWave", "glow", "blink"],
+      "tags": ["audio", "display", "equalizer", "visualization"]
+    },
+    {
+      "id": "subwoofer",
+      "name": "Subwoofer",
+      "description": "Subwoofer potente com cone e LEDs",
+      "path": "sprites/subwoofer.svg",
+      "type": "svg",
+      "dimensions": {
+        "width": 55,
+        "height": 65,
+        "aspectRatio": "11:13"
+      },
+      "colors": {
+        "primary": "#00d4d4",
+        "accent": "#ff0099",
+        "leds": ["#00ff66", "#0099ff"],
+        "body": "#3a3f47"
+      },
+      "defaultEffects": ["soundWave", "shake"],
+      "availableEffects": ["soundWave", "glow", "hover", "blink", "shake"],
+      "tags": ["audio", "equipment", "subwoofer", "bass", "speaker"]
+    }
+  ],
+  "effects": [
+    {
+      "id": "soundWave",
+      "name": "Sound Waves",
+      "description": "Ondas sonoras concêntricas pulsantes",
+      "icon": "🌊",
+      "category": "audio",
+      "options": {
+        "waveCount": {
+          "type": "number",
+          "default": 6,
+          "min": 2,
+          "max": 12,
+          "label": "Número de ondas"
+        },
+        "maxRadius": {
+          "type": "number",
+          "default": 100,
+          "min": 30,
+          "max": 200,
+          "label": "Raio máximo"
+        },
+        "duration": {
+          "type": "number",
+          "default": 2000,
+          "min": 500,
+          "max": 5000,
+          "label": "Duração (ms)"
+        },
+        "color": {
+          "type": "color",
+          "default": "#00d4d4",
+          "label": "Cor"
+        },
+        "audioReactive": {
+          "type": "boolean",
+          "default": true,
+          "label": "Reativo ao áudio"
+        }
+      }
+    },
+    {
+      "id": "glow",
+      "name": "Light Glow",
+      "description": "Brilho pulsante ao redor do sprite",
+      "icon": "✨",
+      "category": "light",
+      "options": {
+        "minRadius": {
+          "type": "number",
+          "default": 20,
+          "min": 10,
+          "max": 50,
+          "label": "Raio mínimo"
+        },
+        "maxRadius": {
+          "type": "number",
+          "default": 40,
+          "min": 20,
+          "max": 100,
+          "label": "Raio máximo"
+        },
+        "color": {
+          "type": "color",
+          "default": "#ffff00",
+          "label": "Cor"
+        },
+        "duration": {
+          "type": "number",
+          "default": 1500,
+          "min": 500,
+          "max": 3000,
+          "label": "Duração (ms)"
+        }
+      }
+    },
+    {
+      "id": "rotation",
+      "name": "Rotation",
+      "description": "Rotação contínua do sprite",
+      "icon": "🔄",
+      "category": "motion",
+      "options": {
+        "speed": {
+          "type": "number",
+          "default": 3000,
+          "min": 1000,
+          "max": 10000,
+          "label": "Velocidade (ms)"
+        },
+        "clockwise": {
+          "type": "boolean",
+          "default": true,
+          "label": "Sentido horário"
+        }
+      }
+    },
+    {
+      "id": "hover",
+      "name": "Hover Effect",
+      "description": "Efeito de flutuação suave",
+      "icon": "⬆️",
+      "category": "motion",
+      "options": {
+        "distance": {
+          "type": "number",
+          "default": 10,
+          "min": 5,
+          "max": 30,
+          "label": "Distância"
+        },
+        "duration": {
+          "type": "number",
+          "default": 2000,
+          "min": 1000,
+          "max": 5000,
+          "label": "Duração (ms)"
+        },
+        "withShadow": {
+          "type": "boolean",
+          "default": true,
+          "label": "Com sombra"
+        }
+      }
+    },
+    {
+      "id": "blink",
+      "name": "Blink",
+      "description": "Efeito piscante de opacidade",
+      "icon": "💫",
+      "category": "visibility",
+      "options": {
+        "minAlpha": {
+          "type": "number",
+          "default": 0.3,
+          "min": 0,
+          "max": 0.9,
+          "step": 0.1,
+          "label": "Opacidade mínima"
+        },
+        "duration": {
+          "type": "number",
+          "default": 500,
+          "min": 100,
+          "max": 2000,
+          "label": "Duração (ms)"
+        }
+      }
+    },
+    {
+      "id": "shake",
+      "name": "Shake",
+      "description": "Vibração/tremor do sprite",
+      "icon": "📳",
+      "category": "motion",
+      "options": {
+        "intensity": {
+          "type": "number",
+          "default": 2,
+          "min": 1,
+          "max": 10,
+          "label": "Intensidade"
+        },
+        "speed": {
+          "type": "number",
+          "default": 50,
+          "min": 20,
+          "max": 200,
+          "label": "Velocidade (ms)"
+        }
+      }
+    },
+    {
+      "id": "particles",
+      "name": "Particles",
+      "description": "Emissão de partículas",
+      "icon": "✨",
+      "category": "particles",
+      "options": {
+        "frequency": {
+          "type": "number",
+          "default": 100,
+          "min": 50,
+          "max": 500,
+          "label": "Frequência (ms)"
+        },
+        "lifespan": {
+          "type": "number",
+          "default": 1000,
+          "min": 500,
+          "max": 3000,
+          "label": "Duração (ms)"
+        }
+      }
+    }
+  ],
+  "categories": [
+    {
+      "id": "audio",
+      "name": "Áudio",
+      "icon": "🔊"
+    },
+    {
+      "id": "light",
+      "name": "Iluminação",
+      "icon": "💡"
+    },
+    {
+      "id": "motion",
+      "name": "Movimento",
+      "icon": "🎬"
+    },
+    {
+      "id": "visibility",
+      "name": "Visibilidade",
+      "icon": "👁️"
+    },
+    {
+      "id": "particles",
+      "name": "Partículas",
+      "icon": "✨"
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 55 65" width="55" height="65">
+  <!-- Subwoofer neon -->
+  <defs>
+    <linearGradient id="subGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#3a3f47"/>
+      <stop offset="100%" style="stop-color:#1a1f27"/>
+    </linearGradient>
+    <radialGradient id="coneGrad" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" style="stop-color:#2a2a2a"/>
+      <stop offset="70%" style="stop-color:#1a1a1a"/>
+      <stop offset="100%" style="stop-color:#0d0d0d"/>
+    </radialGradient>
+    <filter id="subGlow">
+      <feGaussianBlur stdDeviation="2" result="coloredBlur"/>
+      <feMerge>
+        <feMergeNode in="coloredBlur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+  
+  <!-- Corpo do subwoofer -->
+  <rect x="2" y="2" width="51" height="61" rx="4" fill="url(#subGrad)" stroke="#00d4d4" stroke-width="1.5"/>
+  
+  <!-- Área do alto-falante -->
+  <rect x="6" y="6" width="43" height="53" rx="3" fill="#0d0d0d"/>
+  
+  <!-- Alto-falante grande -->
+  <circle cx="27.5" cy="32" r="20" fill="url(#coneGrad)" stroke="#3a3f47" stroke-width="2"/>
+  
+  <!-- Anéis do cone -->
+  <circle cx="27.5" cy="32" r="16" fill="none" stroke="#2a2a2a" stroke-width="1"/>
+  <circle cx="27.5" cy="32" r="12" fill="none" stroke="#2a2a2a" stroke-width="1"/>
+  <circle cx="27.5" cy="32" r="8" fill="none" stroke="#2a2a2a" stroke-width="1"/>
+  
+  <!-- Cúpula central -->
+  <circle cx="27.5" cy="32" r="5" fill="#1a1a1a" stroke="#ff0099" stroke-width="1.5" filter="url(#subGlow)"/>
+  
+  <!-- LEDs nos cantos -->
+  <circle cx="10" cy="10" r="2" fill="#00ff66" filter="url(#subGlow)"/>
+  <circle cx="45" cy="10" r="2" fill="#00ff66" filter="url(#subGlow)"/>
+  <circle cx="10" cy="54" r="2" fill="#0099ff" filter="url(#subGlow)"/>
+  <circle cx="45" cy="54" r="2" fill="#0099ff" filter="url(#subGlow)"/>
+  
+  <!-- Borda iluminada -->
+  <circle cx="27.5" cy="32" r="20" fill="none" stroke="#00d4d4" stroke-width="0.5" opacity="0.5"/>
+</svg>

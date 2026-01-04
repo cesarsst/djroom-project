@@ -1,0 +1,27 @@
+{
+  "name": "multiplayer-game-frontend",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Frontend for the multiplayer game experience",
+  "scripts": {
+    "dev": "vite",
+    "build": "vue-tsc && vite build",
+    "preview": "vite preview",
+    "type-check": "vue-tsc --noEmit"
+  },
+  "dependencies": {
+    "vue": "^3.5.12",
+    "vue-router": "^4.4.5",
+    "pinia": "^2.2.6",
+    "colyseus.js": "^0.15.26",
+    "phaser": "^3.87.0",
+    "mediasoup-client": "^3.7.16"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "^5.1.4",
+    "vite": "^5.4.10",
+    "vue-tsc": "^2.1.10",
+    "typescript": "^5.6.3",
+    "@types/node": "^22.9.1"
+  }
+}

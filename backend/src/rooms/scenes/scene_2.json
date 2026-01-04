@@ -1,0 +1,31 @@
+{
+  "sceneryItems": [
+    {
+      "id": "sound_box_1",
+      "type": "sound_box",
+      "x": 100,
+      "y": 100,
+      "rotation": 0,
+      "width": 60,
+      "height": 80
+    },
+    {
+      "id": "sound_box_2",
+      "type": "sound_box",
+      "x": 700,
+      "y": 100,
+      "rotation": 0,
+      "width": 60,
+      "height": 80
+    },
+    {
+      "id": "sound_box_3",
+      "type": "sound_box",
+      "x": 400,
+      "y": 500,
+      "rotation": 0,
+      "width": 60,
+      "height": 80
+    }
+  ]
+}

@@ -1,0 +1,280 @@
+services:
+  # MongoDB - Persistência de dados
+  mongodb:
+    image: mongo:7
+    container_name: game-mongodb
+    ports:
+      - "27017:27017"
+    environment:
+      - MONGO_INITDB_ROOT_USERNAME=admin
+      - MONGO_INITDB_ROOT_PASSWORD=${MONGO_PASSWORD:-admin123}
+      - MONGO_INITDB_DATABASE=gamedb
+    volumes:
+      - mongodb_data:/data/db
+    healthcheck:
+      test: ["CMD", "mongosh", "--eval", "db.adminCommand('ping')"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - game_network
+    restart: unless-stopped
+
+  # Redis - Coordenação distribuída
+  redis:
+    image: redis:7-alpine
+    container_name: game-redis
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    command: redis-server --appendonly yes && redis-cli FLUSHALL
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - game_network
+    restart: unless-stopped
+
+  # Backend Instance 1
+  backend-1:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: game-backend-1
+    environment:
+      - PORT=3001
+      - INSTANCE_ID=instance-1
+      - REDIS_URL=redis://redis:6379
+      - MONGODB_URL=mongodb://admin:${MONGO_PASSWORD:-admin123}@mongodb:27017/gamedb?authSource=admin
+      - PUBLIC_URL=${PUBLIC_URL_1:-http://localhost:3001}
+      - MEDIA_SERVICE_URL=ws://media-server:4000
+      - PUBLIC_MEDIA_SERVICE_URL=${PUBLIC_MEDIA_URL:-ws://localhost:4000}
+      - NODE_ENV=production
+      - JWT_SECRET=${JWT_SECRET:-your-secret}
+      - JWT_EXPIRES_IN=7d
+    ports:
+      - "3001:3001"
+    depends_on:
+      redis:
+        condition: service_healthy
+      mongodb:
+        condition: service_healthy
+    networks:
+      - game_network
+    restart: unless-stopped
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "wget",
+          "--quiet",
+          "--tries=1",
+          "--spider",
+          "http://127.0.0.1:3001/health",
+        ]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+
+  # Backend Instance 2
+  backend-2:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: game-backend-2
+    environment:
+      - PORT=3002
+      - INSTANCE_ID=instance-2
+      - REDIS_URL=redis://redis:6379
+      - MONGODB_URL=mongodb://admin:${MONGO_PASSWORD:-admin123}@mongodb:27017/gamedb?authSource=admin
+      - PUBLIC_URL=${PUBLIC_URL_2:-http://localhost:3002}
+      - MEDIA_SERVICE_URL=ws://media-server:4000
+      - PUBLIC_MEDIA_SERVICE_URL=${PUBLIC_MEDIA_URL:-ws://localhost:4000}
+      - NODE_ENV=production
+      - JWT_SECRET=${JWT_SECRET:-your-secret}
+      - JWT_EXPIRES_IN=7d
+    ports:
+      - "3002:3002"
+    depends_on:
+      redis:
+        condition: service_healthy
+      mongodb:
+        condition: service_healthy
+    networks:
+      - game_network
+    restart: unless-stopped
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "wget",
+          "--quiet",
+          "--tries=1",
+          "--spider",
+          "http://127.0.0.1:3002/health",
+        ]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+
+  # Backend Instance 3
+  backend-3:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: game-backend-3
+    environment:
+      - PORT=3003
+      - INSTANCE_ID=instance-3
+      - REDIS_URL=redis://redis:6379
+      - MONGODB_URL=mongodb://admin:${MONGO_PASSWORD:-admin123}@mongodb:27017/gamedb?authSource=admin
+      - PUBLIC_URL=${PUBLIC_URL_3:-http://localhost:3003}
+      - MEDIA_SERVICE_URL=ws://media-server:4000
+      - PUBLIC_MEDIA_SERVICE_URL=${PUBLIC_MEDIA_URL:-ws://localhost:4000}
+      - NODE_ENV=production
+      - JWT_SECRET=${JWT_SECRET:-your-secret}
+      - JWT_EXPIRES_IN=7d
+    ports:
+      - "3003:3003"
+    depends_on:
+      redis:
+        condition: service_healthy
+      mongodb:
+        condition: service_healthy
+    networks:
+      - game_network
+    restart: unless-stopped
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "wget",
+          "--quiet",
+          "--tries=1",
+          "--spider",
+          "http://127.0.0.1:3003/health",
+        ]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+
+  # Media Server (MediaSoup for streaming)
+  media-server:
+    build:
+      context: ./media-server
+      dockerfile: Dockerfile
+    container_name: game-media-server
+    environment:
+      - PORT=4000
+      - REDIS_URL=redis://redis:6379
+      # ANNOUNCED_IP must be an IP that the browser can reach
+      # For local development: use 127.0.0.1
+      # For LAN testing: use your machine's IP (e.g., 192.168.1.100)
+      # Set via: ANNOUNCED_IP=192.168.1.100 docker-compose up
+      - ANNOUNCED_IP=${ANNOUNCED_IP:-127.0.0.1}
+      - RTC_MIN_PORT=10000
+      - RTC_MAX_PORT=10100
+    ports:
+      - "4000:4000"
+      # UDP ports for WebRTC media transport - MUST be mapped for RTP to work
+      - "10000-10100:10000-10100/udp"
+      - "10000-10100:10000-10100/tcp"
+    depends_on:
+      redis:
+        condition: service_healthy
+    networks:
+      - game_network
+    restart: unless-stopped
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "wget",
+          "--quiet",
+          "--tries=1",
+          "--spider",
+          "http://127.0.0.1:4000/health",
+        ]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+
+  # Nginx Load Balancer
+  nginx:
+    image: nginx:alpine
+    container_name: game-nginx
+    ports:
+      - "3000:3000"
+      - "8080:8080"
+    volumes:
+      - ./nginx-docker.conf:/etc/nginx/nginx.conf:ro
+    depends_on:
+      - backend-1
+      - backend-2
+      - backend-3
+      - media-server
+    networks:
+      - game_network
+    restart: unless-stopped
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "wget",
+          "--quiet",
+          "--tries=1",
+          "--spider",
+          "http://127.0.0.1:3000/health",
+        ]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  # Frontend - Vue 3 SPA served by Nginx
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+      args:
+        # Use variáveis de ambiente ou valores padrão
+        # Em produção, defina PUBLIC_HOST com o IP/domínio da sua VM
+        - VITE_API_URL=${VITE_API_URL:-http://localhost:3000}
+        - VITE_WS_URL=${VITE_WS_URL:-ws://localhost:3000}
+    container_name: game-frontend
+    ports:
+      - "80:80"
+    depends_on:
+      - nginx
+    networks:
+      - game_network
+    restart: unless-stopped
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "wget",
+          "--quiet",
+          "--tries=1",
+          "--spider",
+          "http://127.0.0.1:80/",
+        ]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+networks:
+  game_network:
+    driver: bridge
+
+volumes:
+  redis_data:
+    driver: local
+  mongodb_data:
+    driver: local

@@ -1,0 +1,51 @@
+{
+  "name": "multiplayer-game",
+  "version": "1.0.0",
+  "description": "Multiplayer game with Phaser 3 and Colyseus",
+  "private": true,
+  "scripts": {
+    "install:frontend": "cd frontend && npm install",
+    "install:backend": "cd backend && npm install",
+    "install:media": "cd media-server && npm install",
+    "install:all": "npm install && npm run install:frontend && npm run install:backend && npm run install:media",
+    "dev:frontend": "cd frontend && npm run dev",
+    "dev:backend": "cd backend && npm run dev",
+    "dev:media": "cd media-server && npm run dev",
+    "dev": "concurrently \"npm run dev:backend\" \"npm run dev:frontend\"",
+    "dev:all": "concurrently \"npm run dev:backend\" \"npm run dev:frontend\" \"npm run dev:media\"",
+    "dev:instance1": "cd backend && PORT=3001 INSTANCE_ID=instance-1 REDIS_URL=redis://localhost:6379 npm run dev",
+    "dev:instance2": "cd backend && PORT=3002 INSTANCE_ID=instance-2 REDIS_URL=redis://localhost:6379 npm run dev",
+    "dev:instance3": "cd backend && PORT=3003 INSTANCE_ID=instance-3 REDIS_URL=redis://localhost:6379 npm run dev",
+    "dev:cluster": "concurrently \"npm run dev:instance1\" \"npm run dev:instance2\" \"npm run dev:instance3\"",
+    "start:instances": "./start-instances.sh",
+    "stop:instances": "./stop-instances.sh",
+    "start:nginx": "./start-nginx.sh",
+    "start:all": "./start-all.sh",
+    "stop:all": "./stop-all.sh",
+    "docker:up": "docker-compose up -d",
+    "docker:down": "docker-compose down",
+    "docker:logs": "docker-compose logs -f",
+    "docker:rebuild": "docker-compose up -d --build",
+    "build:frontend": "cd frontend && npm run build",
+    "build:backend": "cd backend && npm run build",
+    "build:media": "cd media-server && npm run build",
+    "build": "npm run build:backend && npm run build:frontend && npm run build:media"
+  },
+  "keywords": [
+    "multiplayer",
+    "game",
+    "vue3",
+    "phaser",
+    "colyseus",
+    "websocket",
+    "horizontal-scaling",
+    "load-balancer",
+    "nginx",
+    "redis"
+  ],
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "concurrently": "^9.1.0"
+  }
+}

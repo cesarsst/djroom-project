@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 70 50" width="70" height="50">
+  <!-- Equalizador neon -->
+  <defs>
+    <linearGradient id="eqGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#3a3f47"/>
+      <stop offset="100%" style="stop-color:#2a2f37"/>
+    </linearGradient>
+    <linearGradient id="barGrad1" x1="0%" y1="100%" x2="0%" y2="0%">
+      <stop offset="0%" style="stop-color:#00ff66"/>
+      <stop offset="70%" style="stop-color:#ccff33"/>
+      <stop offset="100%" style="stop-color:#ff0099"/>
+    </linearGradient>
+    <filter id="eqGlow">
+      <feGaussianBlur stdDeviation="1.5" result="coloredBlur"/>
+      <feMerge>
+        <feMergeNode in="coloredBlur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+  
+  <!-- Corpo do equalizador -->
+  <rect x="2" y="2" width="66" height="46" rx="3" fill="url(#eqGrad)" stroke="#00d4d4" stroke-width="1.5"/>
+  
+  <!-- Área das barras -->
+  <rect x="5" y="5" width="60" height="40" rx="2" fill="#0d0d0d"/>
+  
+  <!-- Barras do equalizador -->
+  <rect x="8" y="20" width="5" height="22" rx="1" fill="url(#barGrad1)" filter="url(#eqGlow)"/>
+  <rect x="15" y="12" width="5" height="30" rx="1" fill="url(#barGrad1)" filter="url(#eqGlow)"/>
+  <rect x="22" y="8" width="5" height="34" rx="1" fill="url(#barGrad1)" filter="url(#eqGlow)"/>
+  <rect x="29" y="15" width="5" height="27" rx="1" fill="url(#barGrad1)" filter="url(#eqGlow)"/>
+  <rect x="36" y="10" width="5" height="32" rx="1" fill="url(#barGrad1)" filter="url(#eqGlow)"/>
+  <rect x="43" y="18" width="5" height="24" rx="1" fill="url(#barGrad1)" filter="url(#eqGlow)"/>
+  <rect x="50" y="25" width="5" height="17" rx="1" fill="url(#barGrad1)" filter="url(#eqGlow)"/>
+  <rect x="57" y="30" width="5" height="12" rx="1" fill="url(#barGrad1)" filter="url(#eqGlow)"/>
+  
+  <!-- Linhas de grade -->
+  <line x1="5" y1="15" x2="65" y2="15" stroke="#2a2a2a" stroke-width="0.5" stroke-dasharray="2,2"/>
+  <line x1="5" y1="25" x2="65" y2="25" stroke="#2a2a2a" stroke-width="0.5" stroke-dasharray="2,2"/>
+  <line x1="5" y1="35" x2="65" y2="35" stroke="#2a2a2a" stroke-width="0.5" stroke-dasharray="2,2"/>
+</svg>

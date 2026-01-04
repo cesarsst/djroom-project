@@ -1,0 +1,185 @@
+<svg width="200" height="120" viewBox="0 0 200 120" xmlns="http://www.w3.org/2000/svg">
+  <!-- Definições de gradientes e filtros -->
+  <defs>
+    <!-- Gradiente do corpo principal -->
+    <linearGradient id="bodyGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#2a2a2a;stop-opacity:1" />
+      <stop offset="50%" style="stop-color:#1a1a1a;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#0a0a0a;stop-opacity:1" />
+    </linearGradient>
+    
+    <!-- Gradiente metálico para bordas -->
+    <linearGradient id="metalGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#666666;stop-opacity:1" />
+      <stop offset="50%" style="stop-color:#444444;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#333333;stop-opacity:1" />
+    </linearGradient>
+    
+    <!-- Gradiente para knobs -->
+    <radialGradient id="knobGradient">
+      <stop offset="0%" style="stop-color:#555555;stop-opacity:1" />
+      <stop offset="70%" style="stop-color:#333333;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#111111;stop-opacity:1" />
+    </radialGradient>
+    
+    <!-- Gradiente para botões -->
+    <radialGradient id="buttonGradient">
+      <stop offset="0%" style="stop-color:#ff6b6b;stop-opacity:1" />
+      <stop offset="70%" style="stop-color:#cc0000;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#990000;stop-opacity:1" />
+    </radialGradient>
+    
+    <!-- Gradiente para faders -->
+    <linearGradient id="faderGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#666666;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#222222;stop-opacity:1" />
+    </linearGradient>
+    
+    <!-- Gradiente para tela LCD -->
+    <linearGradient id="lcdGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#1a3a3a;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#0a2020;stop-opacity:1" />
+    </linearGradient>
+    
+    <!-- Sombra suave -->
+    <filter id="softShadow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="2"/>
+      <feOffset dx="1" dy="2" result="offsetblur"/>
+      <feComponentTransfer>
+        <feFuncA type="linear" slope="0.3"/>
+      </feComponentTransfer>
+      <feMerge>
+        <feMergeNode/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+  
+  <!-- Corpo principal da controladora -->
+  <rect x="5" y="10" width="190" height="105" rx="8" ry="8" 
+        fill="url(#bodyGradient)" stroke="url(#metalGradient)" stroke-width="2"/>
+  
+  <!-- Borda superior metálica -->
+  <rect x="8" y="13" width="184" height="3" rx="1" 
+        fill="url(#metalGradient)" opacity="0.6"/>
+  
+  <!-- Painel esquerdo - Knobs e Botões -->
+  <g id="leftPanel">
+    <!-- Knob grande superior esquerdo -->
+    <circle cx="35" cy="40" r="12" fill="url(#knobGradient)" 
+            stroke="#000000" stroke-width="1" filter="url(#softShadow)"/>
+    <circle cx="35" cy="40" r="8" fill="#222222" stroke="#444444" stroke-width="0.5"/>
+    <line x1="35" y1="35" x2="35" y2="32" stroke="#00d4d4" stroke-width="2" stroke-linecap="round"/>
+    
+    <!-- Knob grande superior direito -->
+    <circle cx="70" cy="40" r="12" fill="url(#knobGradient)" 
+            stroke="#000000" stroke-width="1" filter="url(#softShadow)"/>
+    <circle cx="70" cy="40" r="8" fill="#222222" stroke="#444444" stroke-width="0.5"/>
+    <line x1="70" y1="35" x2="70" y2="32" stroke="#ff6b6b" stroke-width="2" stroke-linecap="round"/>
+    
+    <!-- Botões RGB -->
+    <circle cx="25" cy="75" r="6" fill="#ff0000" opacity="0.8" 
+            stroke="#990000" stroke-width="1" filter="url(#softShadow)"/>
+    <circle cx="25" cy="75" r="4" fill="#ff4444" opacity="0.5"/>
+    
+    <circle cx="45" cy="75" r="6" fill="#00ff00" opacity="0.8" 
+            stroke="#009900" stroke-width="1" filter="url(#softShadow)"/>
+    <circle cx="45" cy="75" r="4" fill="#44ff44" opacity="0.5"/>
+    
+    <circle cx="65" cy="75" r="6" fill="#0000ff" opacity="0.8" 
+            stroke="#000099" stroke-width="1" filter="url(#softShadow)"/>
+    <circle cx="65" cy="75" r="4" fill="#4444ff" opacity="0.5"/>
+    
+    <!-- Botão play/pause amarelo -->
+    <circle cx="85" cy="75" r="6" fill="#ffdd00" opacity="0.9" 
+            stroke="#cc9900" stroke-width="1" filter="url(#softShadow)"/>
+    <polygon points="83,72 83,78 88,75" fill="#000000" opacity="0.7"/>
+  </g>
+  
+  <!-- Painel central - Tela LCD -->
+  <g id="centerPanel">
+    <!-- LCD Display -->
+    <rect x="100" y="25" width="60" height="30" rx="3" 
+          fill="url(#lcdGradient)" stroke="#006666" stroke-width="1"/>
+    <!-- Texto LCD simulado -->
+    <text x="130" y="38" font-family="monospace" font-size="8" 
+          fill="#00d4d4" text-anchor="middle" opacity="0.9">BPM</text>
+    <text x="130" y="48" font-family="monospace" font-size="12" 
+          fill="#00ffff" text-anchor="middle" font-weight="bold">128</text>
+    
+    <!-- LEDs de nível -->
+    <g id="levelMeters">
+      <rect x="105" y="65" width="4" height="35" fill="#003300"/>
+      <rect x="105" y="85" width="4" height="15" fill="#00ff00" opacity="0.8"/>
+      <rect x="105" y="80" width="4" height="5" fill="#66ff00" opacity="0.7"/>
+      <rect x="105" y="75" width="4" height="5" fill="#ffff00" opacity="0.6"/>
+      <rect x="105" y="70" width="4" height="5" fill="#ff6600" opacity="0.4"/>
+      
+      <rect x="113" y="65" width="4" height="35" fill="#003300"/>
+      <rect x="113" y="85" width="4" height="15" fill="#00ff00" opacity="0.8"/>
+      <rect x="113" y="80" width="4" height="5" fill="#66ff00" opacity="0.7"/>
+      <rect x="113" y="75" width="4" height="5" fill="#ffff00" opacity="0.6"/>
+      
+      <rect x="121" y="65" width="4" height="35" fill="#003300"/>
+      <rect x="121" y="85" width="4" height="15" fill="#00ff00" opacity="0.8"/>
+      <rect x="121" y="80" width="4" height="5" fill="#66ff00" opacity="0.7"/>
+      
+      <rect x="129" y="65" width="4" height="35" fill="#003300"/>
+      <rect x="129" y="85" width="4" height="15" fill="#00ff00" opacity="0.8"/>
+      <rect x="129" y="80" width="4" height="5" fill="#66ff00" opacity="0.7"/>
+      <rect x="129" y="75" width="4" height="5" fill="#ffff00" opacity="0.5"/>
+      
+      <rect x="137" y="65" width="4" height="35" fill="#003300"/>
+      <rect x="137" y="85" width="4" height="15" fill="#00ff00" opacity="0.8"/>
+      <rect x="137" y="80" width="4" height="5" fill="#66ff00" opacity="0.6"/>
+      
+      <rect x="145" y="65" width="4" height="35" fill="#003300"/>
+      <rect x="145" y="85" width="4" height="15" fill="#00ff00" opacity="0.8"/>
+      
+      <rect x="153" y="65" width="4" height="35" fill="#003300"/>
+      <rect x="153" y="90" width="4" height="10" fill="#00ff00" opacity="0.7"/>
+    </g>
+  </g>
+  
+  <!-- Painel direito - Crossfader e controles -->
+  <g id="rightPanel">
+    <!-- Crossfader horizontal -->
+    <rect x="165" y="35" width="8" height="50" rx="2" 
+          fill="url(#faderGradient)" stroke="#000000" stroke-width="1"/>
+    <rect x="163" y="55" width="12" height="8" rx="2" 
+          fill="url(#knobGradient)" stroke="#444444" stroke-width="1" filter="url(#softShadow)"/>
+    <line x1="169" y1="56" x2="169" y2="62" stroke="#666666" stroke-width="1"/>
+    
+    <!-- Botão Cue -->
+    <circle cx="185" cy="40" r="7" fill="url(#buttonGradient)" 
+            stroke="#660000" stroke-width="1" filter="url(#softShadow)"/>
+    <text x="185" y="42" font-family="monospace" font-size="6" 
+          fill="#ffffff" text-anchor="middle" font-weight="bold">CUE</text>
+    
+    <!-- Botão Sync -->
+    <circle cx="185" cy="60" r="7" fill="#4444ff" opacity="0.8"
+            stroke="#000099" stroke-width="1" filter="url(#softShadow)"/>
+    <text x="185" y="62" font-family="monospace" font-size="5" 
+          fill="#ffffff" text-anchor="middle" font-weight="bold">SYNC</text>
+    
+    <!-- Botão FX -->
+    <circle cx="185" cy="80" r="7" fill="#9900ff" opacity="0.8"
+            stroke="#660099" stroke-width="1" filter="url(#softShadow)"/>
+    <text x="185" y="82" font-family="monospace" font-size="6" 
+          fill="#ffffff" text-anchor="middle" font-weight="bold">FX</text>
+  </g>
+  
+  <!-- Detalhes de acabamento -->
+  <!-- Parafusos nos cantos -->
+  <circle cx="12" cy="17" r="2" fill="#333333" stroke="#111111" stroke-width="0.5"/>
+  <circle cx="188" cy="17" r="2" fill="#333333" stroke="#111111" stroke-width="0.5"/>
+  <circle cx="12" cy="108" r="2" fill="#333333" stroke="#111111" stroke-width="0.5"/>
+  <circle cx="188" cy="108" r="2" fill="#333333" stroke="#111111" stroke-width="0.5"/>
+  
+  <!-- Linhas de grade decorativas -->
+  <line x1="95" y1="20" x2="95" y2="105" stroke="#333333" stroke-width="0.5" opacity="0.3"/>
+  <line x1="160" y1="20" x2="160" y2="105" stroke="#333333" stroke-width="0.5" opacity="0.3"/>
+  
+  <!-- Highlight superior para dar volume -->
+  <rect x="10" y="15" width="180" height="2" rx="1" fill="#444444" opacity="0.3"/>
+</svg>

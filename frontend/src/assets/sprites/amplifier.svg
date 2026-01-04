@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 70 50" width="70" height="50">
+  <!-- Amplificador neon -->
+  <defs>
+    <linearGradient id="ampGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#3a3f47"/>
+      <stop offset="100%" style="stop-color:#1a1f27"/>
+    </linearGradient>
+    <filter id="ampGlow">
+      <feGaussianBlur stdDeviation="1.5" result="coloredBlur"/>
+      <feMerge>
+        <feMergeNode in="coloredBlur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+  
+  <!-- Corpo do amplificador -->
+  <rect x="2" y="2" width="66" height="46" rx="3" fill="url(#ampGrad)" stroke="#00d4d4" stroke-width="1.5"/>
+  
+  <!-- Grade do alto-falante -->
+  <rect x="6" y="18" width="58" height="26" rx="2" fill="#0d0d0d"/>
+  
+  <!-- Linhas da grade -->
+  <line x1="6" y1="22" x2="64" y2="22" stroke="#2a2a2a" stroke-width="1"/>
+  <line x1="6" y1="26" x2="64" y2="26" stroke="#2a2a2a" stroke-width="1"/>
+  <line x1="6" y1="30" x2="64" y2="30" stroke="#2a2a2a" stroke-width="1"/>
+  <line x1="6" y1="34" x2="64" y2="34" stroke="#2a2a2a" stroke-width="1"/>
+  <line x1="6" y1="38" x2="64" y2="38" stroke="#2a2a2a" stroke-width="1"/>
+  
+  <!-- Painel de controle superior -->
+  <rect x="6" y="6" width="58" height="10" rx="1" fill="#2d4a3e"/>
+  
+  <!-- Knobs -->
+  <circle cx="15" cy="11" r="3" fill="#1a1a1a" stroke="#ff0099" stroke-width="1"/>
+  <circle cx="27" cy="11" r="3" fill="#1a1a1a" stroke="#0099ff" stroke-width="1"/>
+  <circle cx="39" cy="11" r="3" fill="#1a1a1a" stroke="#00ff66" stroke-width="1"/>
+  
+  <!-- LEDs de nível -->
+  <rect x="50" y="8" width="2" height="6" rx="0.5" fill="#00ff66" filter="url(#ampGlow)"/>
+  <rect x="54" y="8" width="2" height="6" rx="0.5" fill="#00ff66" filter="url(#ampGlow)"/>
+  <rect x="58" y="8" width="2" height="6" rx="0.5" fill="#ccff33" filter="url(#ampGlow)"/>
+  
+  <!-- Logo/marca -->
+  <text x="35" y="32" font-family="Arial" font-size="6" fill="#00d4d4" text-anchor="middle" filter="url(#ampGlow)">AMP</text>
+</svg>

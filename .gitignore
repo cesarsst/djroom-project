@@ -1,0 +1,28 @@
+node_modules
+dist
+.DS_Store
+*.log
+.env
+.vscode
+
+# Instance management
+.instance*.pid
+logs/
+
+# Nginx temp files
+nginx/*.tmp
+client_body_temp/
+proxy_temp/
+fastcgi_temp/
+uwsgi_temp/
+scgi_temp/
+
+# Redis dumps (if local)
+dump.rdb
+appendonly.aof
+
+# Docker volumes
+.docker/
+
+# Sensitive files
+pass

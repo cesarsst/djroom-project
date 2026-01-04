@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60 55" width="60" height="55">
+  <!-- Fones de ouvido neon -->
+  <defs>
+    <linearGradient id="hpGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#4a4f57"/>
+      <stop offset="100%" style="stop-color:#2a2f37"/>
+    </linearGradient>
+    <filter id="hpGlow">
+      <feGaussianBlur stdDeviation="2" result="coloredBlur"/>
+      <feMerge>
+        <feMergeNode in="coloredBlur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+  
+  <!-- Arco superior -->
+  <path d="M 10 30 Q 10 5 30 5 Q 50 5 50 30" fill="none" stroke="#3a3f47" stroke-width="6" stroke-linecap="round"/>
+  <path d="M 10 30 Q 10 5 30 5 Q 50 5 50 30" fill="none" stroke="#00d4d4" stroke-width="2" stroke-linecap="round"/>
+  
+  <!-- Almofada esquerda -->
+  <ellipse cx="10" cy="38" rx="9" ry="14" fill="url(#hpGrad)" stroke="#ff0099" stroke-width="1.5" filter="url(#hpGlow)"/>
+  <ellipse cx="10" cy="38" rx="5" ry="9" fill="#1a1a1a"/>
+  
+  <!-- Almofada direita -->
+  <ellipse cx="50" cy="38" rx="9" ry="14" fill="url(#hpGrad)" stroke="#ff0099" stroke-width="1.5" filter="url(#hpGlow)"/>
+  <ellipse cx="50" cy="38" rx="5" ry="9" fill="#1a1a1a"/>
+  
+  <!-- LEDs nos fones -->
+  <circle cx="10" cy="30" r="2" fill="#00ff66" filter="url(#hpGlow)"/>
+  <circle cx="50" cy="30" r="2" fill="#00ff66" filter="url(#hpGlow)"/>
+  
+  <!-- Detalhes metálicos -->
+  <rect x="6" y="48" width="8" height="3" rx="1" fill="#00d4d4"/>
+  <rect x="46" y="48" width="8" height="3" rx="1" fill="#00d4d4"/>
+</svg>

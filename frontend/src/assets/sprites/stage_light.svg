@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 50 70" width="50" height="70">
+  <!-- Luz de palco/spot neon -->
+  <defs>
+    <linearGradient id="lightGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#4a4f57"/>
+      <stop offset="100%" style="stop-color:#2a2f37"/>
+    </linearGradient>
+    <linearGradient id="beamGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#ff0099;stop-opacity:0.8"/>
+      <stop offset="100%" style="stop-color:#ff0099;stop-opacity:0"/>
+    </linearGradient>
+    <filter id="lightGlow">
+      <feGaussianBlur stdDeviation="3" result="coloredBlur"/>
+      <feMerge>
+        <feMergeNode in="coloredBlur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+  
+  <!-- Suporte/braço -->
+  <rect x="23" y="2" width="4" height="15" fill="#3a3f47"/>
+  <circle cx="25" cy="2" r="3" fill="#2a2f37" stroke="#00d4d4" stroke-width="1"/>
+  
+  <!-- Corpo do refletor -->
+  <ellipse cx="25" cy="25" rx="18" ry="10" fill="url(#lightGrad)" stroke="#00d4d4" stroke-width="1.5"/>
+  
+  <!-- Lente -->
+  <ellipse cx="25" cy="30" rx="12" ry="6" fill="#1a1a1a"/>
+  <ellipse cx="25" cy="30" rx="10" ry="5" fill="#ff0099" filter="url(#lightGlow)"/>
+  
+  <!-- Feixe de luz -->
+  <polygon points="15,35 35,35 45,70 5,70" fill="url(#beamGrad)" opacity="0.6"/>
+  
+  <!-- Detalhes -->
+  <circle cx="15" cy="20" r="2" fill="#00ff66" filter="url(#lightGlow)"/>
+  <circle cx="35" cy="20" r="2" fill="#0099ff" filter="url(#lightGlow)"/>
+  
+  <!-- Aletas de resfriamento -->
+  <line x1="8" y1="22" x2="8" y2="28" stroke="#3a3f47" stroke-width="2"/>
+  <line x1="42" y1="22" x2="42" y2="28" stroke="#3a3f47" stroke-width="2"/>
+</svg>

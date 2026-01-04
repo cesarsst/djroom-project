@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 80" width="40" height="80">
+  <!-- Microfone estilo neon cyberpunk -->
+  <defs>
+    <linearGradient id="micGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#4a4f57"/>
+      <stop offset="100%" style="stop-color:#2a2f37"/>
+    </linearGradient>
+    <filter id="micGlow">
+      <feGaussianBlur stdDeviation="2" result="coloredBlur"/>
+      <feMerge>
+        <feMergeNode in="coloredBlur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+  
+  <!-- Cabeça do microfone -->
+  <ellipse cx="20" cy="18" rx="14" ry="18" fill="url(#micGrad)" stroke="#00d4d4" stroke-width="1.5"/>
+  
+  <!-- Grade do microfone -->
+  <line x1="10" y1="10" x2="30" y2="10" stroke="#00d4d4" stroke-width="0.5" opacity="0.7"/>
+  <line x1="8" y1="14" x2="32" y2="14" stroke="#00d4d4" stroke-width="0.5" opacity="0.7"/>
+  <line x1="7" y1="18" x2="33" y2="18" stroke="#00d4d4" stroke-width="0.5" opacity="0.7"/>
+  <line x1="8" y1="22" x2="32" y2="22" stroke="#00d4d4" stroke-width="0.5" opacity="0.7"/>
+  <line x1="10" y1="26" x2="30" y2="26" stroke="#00d4d4" stroke-width="0.5" opacity="0.7"/>
+  
+  <!-- Anel decorativo -->
+  <rect x="14" y="34" width="12" height="4" rx="1" fill="#ff0099" filter="url(#micGlow)"/>
+  
+  <!-- Corpo/cabo -->
+  <rect x="16" y="38" width="8" height="35" rx="2" fill="url(#micGrad)" stroke="#3a3f47" stroke-width="1"/>
+  
+  <!-- LEDs indicadores -->
+  <circle cx="20" cy="45" r="2" fill="#00ff66" filter="url(#micGlow)"/>
+  <circle cx="20" cy="52" r="2" fill="#0099ff" filter="url(#micGlow)"/>
+  <circle cx="20" cy="59" r="2" fill="#ff0099" filter="url(#micGlow)"/>
+  
+  <!-- Base -->
+  <ellipse cx="20" cy="75" rx="10" ry="4" fill="#2a2f37" stroke="#00d4d4" stroke-width="1"/>
+</svg>

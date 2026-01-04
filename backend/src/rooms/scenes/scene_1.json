@@ -1,0 +1,92 @@
+{
+  "sceneryItems": [
+    {
+      "id": "sound_box_1",
+      "type": "sound_box",
+      "x": 250,
+      "y": 150,
+      "rotation": 0,
+      "width": 60,
+      "height": 80,
+      "effects": [
+        {
+          "type": "soundWave",
+          "options": {
+            "waveCount": 6,
+            "maxRadius": 100,
+            "duration": 2000,
+            "color": 54484,
+            "audioReactive": true
+          }
+        },
+        {
+          "type": "glow",
+          "options": {
+            "minRadius": 20,
+            "maxRadius": 40,
+            "color": 54484,
+            "duration": 1500
+          }
+        }
+      ]
+    },
+    {
+      "id": "sound_box_2",
+      "type": "sound_box",
+      "x": 550,
+      "y": 150,
+      "rotation": 0,
+      "width": 60,
+      "height": 80,
+      "effects": [
+        {
+          "type": "soundWave",
+          "options": {
+            "waveCount": 6,
+            "maxRadius": 100,
+            "duration": 2000,
+            "color": 54484,
+            "audioReactive": true
+          }
+        },
+        {
+          "type": "glow",
+          "options": {
+            "minRadius": 20,
+            "maxRadius": 40,
+            "color": 54484,
+            "duration": 1500
+          }
+        }
+      ]
+    },
+    {
+      "id": "dj_controller_1",
+      "type": "dj_controller",
+      "x": 400,
+      "y": 200,
+      "rotation": 0,
+      "width": 80,
+      "height": 60,
+      "effects": [
+        {
+          "type": "hover",
+          "options": {
+            "distance": 10,
+            "duration": 2000,
+            "withShadow": true
+          }
+        },
+        {
+          "type": "glow",
+          "options": {
+            "minRadius": 30,
+            "maxRadius": 50,
+            "color": 16711833,
+            "duration": 2000
+          }
+        }
+      ]
+    }
+  ]
+}
